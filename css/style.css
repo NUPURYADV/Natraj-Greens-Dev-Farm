@@ -1,0 +1,225 @@
+:root{
+  --green:#0f3b40; --green-2:#1d5258; --cream:#f3e6cf; --paper:#fdf9f2;
+  --sand:#f3e6cf; --blush:#f6ddd2; --butter:#fbf0d3; --mist:#dcebec; --plum:#3b261b;
+  --gold:#c4923a; --gold-dark:#8f6620; --ink:#1d241f; --muted:#5b655e;
+  --wa:#1fa855; --wa-dark:#12803c;
+  --serif:'Cormorant Garamond',Georgia,'Times New Roman',serif;
+  --sans:'Jost','Segoe UI',Arial,sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:76px}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{font-family:var(--sans);color:var(--ink);background:var(--paper);line-height:1.65;font-size:17px}
+img{display:block;width:100%;height:100%;object-fit:cover}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+.wrap{width:min(1180px,92%);margin:0 auto}
+
+/* Headlines: uppercase serif with an italic connector word, like the reference */
+h1,h2,h3{font-family:var(--serif);font-weight:600;line-height:1.02;letter-spacing:.01em}
+h2{font-size:clamp(2.2rem,5.4vw,4rem);text-transform:uppercase}
+h2 em,h1 em{font-style:italic;text-transform:none;font-weight:500;color:var(--gold)}
+h3{font-size:1.7rem}
+p{max-width:62ch}
+
+/* Buttons */
+.btn{transition:background-color .25s ease,color .25s ease,transform .25s ease,box-shadow .25s ease;display:inline-flex;align-items:center;gap:.6rem;padding:.95rem 1.6rem;border-radius:999px;font-weight:500;text-decoration:none;border:2px solid transparent;font-size:1rem;cursor:pointer}
+.btn-wa{background:var(--wa);color:#fff}
+.btn-wa:hover{background:var(--wa-dark)}
+.btn-line{border-color:currentColor;color:#fff}
+.btn-line:hover{background:#fff;color:var(--green)}
+.btn-dark{border-color:var(--green);color:var(--green)}
+.btn-dark:hover{background:var(--green);color:#fff}
+.btn svg{width:20px;height:20px;fill:currentColor}
+
+/* Header (menu works without JavaScript using a hidden checkbox) */
+header{position:fixed;inset:0 0 auto 0;z-index:50;background:rgba(15,59,64,.95);backdrop-filter:blur(6px);color:#fff}
+.bar{display:flex;align-items:center;justify-content:space-between;height:72px}
+.brand{font-family:var(--sans);font-size:1.05rem;font-weight:500;text-decoration:none;letter-spacing:.14em;text-transform:uppercase;line-height:1.15}
+.brand span{display:block;font-size:.72rem;letter-spacing:.32em;color:#e3b667}
+nav ul{display:flex;gap:1.6rem;list-style:none;align-items:center}
+nav a{text-decoration:none;font-size:.97rem;transition:color .2s ease}
+nav a:hover{color:var(--gold)}
+nav .btn{padding:.55rem 1.1rem}
+nav .btn:hover{color:#fff}
+#menu{position:absolute;opacity:0;pointer-events:none}
+.burger{display:none;cursor:pointer;padding:.5rem;font-size:1rem}
+#menu:focus-visible + .burger{outline:3px solid var(--gold)}
+
+/* Hero */
+.hero{padding:0;position:relative;min-height:100svh;display:flex;align-items:flex-end;color:#fff;background:var(--green-2)}
+.hero figure{position:absolute;inset:0;border-radius:0}
+.hero figure::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(6,30,34,.45) 0%,rgba(6,30,34,.25) 35%,rgba(6,30,34,.88) 100%)}
+.hero .wrap{position:relative;padding:9rem 0 4.5rem}
+.hero small{display:block;font-size:1.05rem;margin-bottom:1.2rem;max-width:46ch}
+.hero h1{font-size:clamp(2.8rem,9vw,7rem);text-transform:uppercase;max-width:14ch}
+.hero p{margin:1.4rem 0 2rem;font-size:1.15rem}
+.hero .btns{display:flex;flex-wrap:wrap;gap:.9rem}
+
+section{padding:6rem 0}
+.split{display:grid;grid-template-columns:1.05fr .95fr;gap:4rem;align-items:center}
+.split p+p{margin-top:1rem}
+.split h2{margin-bottom:1.6rem}
+.photo{background:var(--green-2);overflow:hidden;border-radius:4px}
+
+/* About */
+.about .photo{aspect-ratio:4/5}
+
+/* Facilities: text on the left, one tall photo on the right that matches the text height */
+.fac{background:var(--green);color:#cfe3e2}
+.fac .wrap{display:grid;grid-template-columns:1.1fr .9fr;gap:4rem;align-items:stretch}
+.fac h2{margin-bottom:2.5rem;max-width:14ch;color:#f8e9c9}
+.fac ul{list-style:none;display:grid;grid-template-columns:1fr 1fr;column-gap:2rem}
+.fac li{padding:1rem 0;border-top:1px solid rgba(248,233,201,.3);font-size:1.05rem}
+.fac .photo{min-height:520px;height:100%}
+
+/* Section colours: each section has its own shade */
+.about{background:var(--sand)}
+.serv{background:var(--blush)}
+.why{background:var(--butter)}
+.loc{background:var(--mist)}
+.contact{background:var(--plum);color:#f3e3d3}
+.contact h2{color:#f7d89c}
+footer{background:#241810;color:#dccbb9}
+.about h2 em,.serv h2 em,.why h2 em,.loc h2 em,.gal h2 em{color:var(--gold-dark)}
+.serv .pin p,.serv .item p{color:#5a4a46}
+
+/* Services: left side stays pinned while the list scrolls */
+.serv .wrap{display:grid;grid-template-columns:.9fr 1.1fr;gap:4rem}
+.pin{position:sticky;top:100px;align-self:start}
+.pin h2{margin-bottom:1.6rem}
+.pin .photo{aspect-ratio:4/3;margin-top:2rem}
+.item{padding:2.4rem 0;border-top:2px solid var(--green)}
+.item:last-child{border-bottom:2px solid var(--green)}
+.item h3{margin-bottom:.6rem}
+.item p{color:var(--muted)}
+
+/* Why */
+.why h2{margin-bottom:3rem;max-width:18ch}
+.why ul{list-style:none;display:grid;grid-template-columns:repeat(3,1fr);gap:2.4rem 3rem}
+.why li{border-left:3px solid var(--gold);padding-left:1.2rem;font-family:var(--serif);font-size:1.55rem;line-height:1.2;font-weight:500}
+
+/* Gallery */
+.gal h2{margin-bottom:1rem}
+.gal>.wrap>p{margin-bottom:2.5rem;color:var(--muted)}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);grid-auto-rows:260px;gap:1rem}
+.grid .photo{border-radius:2px}
+.grid .tall{grid-row:span 2}
+.grid .wide{grid-column:span 2}
+
+/* Contact */
+.contact{text-align:left}
+.contact h2{margin-bottom:1.4rem;max-width:15ch}
+.contact .cols{display:grid;grid-template-columns:1.1fr .9fr;gap:4rem;align-items:end}
+.contact address{font-style:normal;line-height:1.8}
+.contact address a{color:var(--gold)}
+.contact .btns{display:flex;flex-wrap:wrap;gap:.9rem;margin:2rem 0}
+
+footer{padding:2.2rem 0;font-size:.95rem}
+footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:.8rem}
+footer .t{font-family:var(--serif);font-size:1.25rem;color:#fbe3b8}
+
+/* Floating WhatsApp button */
+.float{position:fixed;right:18px;bottom:18px;z-index:60;width:60px;height:60px;border-radius:50%;background:var(--wa);display:grid;place-items:center;box-shadow:0 6px 18px rgba(0,0,0,.35)}
+.float:hover{background:var(--wa-dark)}
+.float svg{width:32px;height:32px;fill:#fff}
+
+/* Location / map */
+.loc h2{margin-bottom:1rem}
+.loc p{color:var(--muted)}
+.map-frame{aspect-ratio:16/7;margin:2.2rem 0 1.8rem}
+.map-frame iframe{width:100%;height:100%;border:0;display:block}
+
+/* SCROLL EFFECTS (pure CSS, so the site stays JavaScript-free and safe).
+   - The hero photo drifts and zooms slowly as you scroll away from it.
+   - Every photo "frame" opens up from a smaller window to full size as it scrolls into view,
+     while the picture inside settles from a slight zoom.
+   Browsers that don't support this yet simply show the normal static page. */
+@media (prefers-reduced-motion:no-preference){
+  @supports (animation-timeline:view()){
+    @keyframes heroMove{to{transform:translateY(16%) scale(1.12)}}
+    @keyframes heroText{to{opacity:0;transform:translateY(-50px)}}
+    @keyframes frameOpen{from{clip-path:inset(16% 12% 16% 12% round 8px)}to{clip-path:inset(0 round 4px)}}
+    @keyframes imgSettle{from{transform:scale(1.25)}to{transform:scale(1)}}
+
+    .hero figure img{animation:heroMove linear both;animation-timeline:scroll(root);animation-range:0 100svh}
+    .hero .wrap{animation:heroText linear both;animation-timeline:scroll(root);animation-range:0 70svh}
+
+    .about .photo,.fac .photo,.pin .photo,.grid .photo,.map-frame{
+      animation:frameOpen linear both;animation-timeline:view();animation-range:entry 0% cover 35%}
+    .about .photo img,.fac .photo img,.pin .photo img,.grid .photo img{
+      animation:imgSettle linear both;animation-timeline:view();animation-range:entry 0% cover 55%}
+  }
+}
+
+@media (max-width:900px){
+  .map-frame{aspect-ratio:4/3}
+  .burger{display:block}
+  nav{position:absolute;top:72px;left:0;right:0;background:var(--green);padding:1rem 4% 1.6rem;
+    opacity:0;visibility:hidden;transform:translateY(-10px);
+    transition:opacity .3s ease,transform .3s ease,visibility 0s linear .3s}
+  #menu:checked ~ nav{opacity:1;visibility:visible;transform:none;transition-delay:0s}
+  nav ul{flex-direction:column;align-items:flex-start;gap:1.1rem}
+  .split,.serv .wrap,.contact .cols,.fac .wrap{grid-template-columns:1fr;gap:2.5rem}
+  .fac .photo{min-height:0;aspect-ratio:4/3}
+  .pin{position:static}
+  .why ul{grid-template-columns:1fr 1fr}
+  .grid{grid-template-columns:1fr 1fr;grid-auto-rows:200px}
+  .grid .wide{grid-column:span 2}
+  section{padding:4.5rem 0}
+}
+@media (max-width:560px){
+  .fac ul,.why ul{grid-template-columns:1fr}
+  .grid{grid-auto-rows:170px}
+  .about .photo{aspect-ratio:4/3}
+}
+
+/* =====================================================================
+   JAVASCRIPT ENHANCEMENTS (everything below only applies when js/main.js runs,
+   so the page still works fully if JavaScript is off)
+   ===================================================================== */
+
+/* Smoother button feel */
+.btn:hover{transform:translateY(-2px)}
+.btn:active{transform:translateY(0)}
+.btn-wa:hover{box-shadow:0 8px 20px rgba(31,168,85,.35)}
+
+/* Header: slides away when scrolling down, returns when scrolling up */
+header{transition:transform .35s ease,background-color .3s ease,box-shadow .3s ease}
+header.is-scrolled{background:rgba(15,59,64,.98);box-shadow:0 4px 20px rgba(0,0,0,.25)}
+header.is-hidden{transform:translateY(-100%)}
+
+/* Active nav link */
+nav a.is-active:not(.btn){color:var(--gold)}
+
+/* Scroll progress bar (element is created by main.js) */
+.progress{position:fixed;top:0;left:0;height:3px;width:100%;z-index:70;background:var(--gold);
+  transform:scaleX(0);transform-origin:0 50%;will-change:transform;pointer-events:none}
+
+/* Reveal on scroll */
+.js .reveal{opacity:0;transform:translateY(28px);
+  transition:opacity .8s cubic-bezier(.2,.65,.25,1),transform .8s cubic-bezier(.2,.65,.25,1);
+  transition-delay:var(--d,0s);will-change:opacity,transform}
+.js .reveal.is-visible{opacity:1;transform:none;will-change:auto}
+
+/* Hero text entrance on page load */
+.js .hero .wrap > *{opacity:0;transform:translateY(24px);animation:heroIn .9s cubic-bezier(.2,.65,.25,1) forwards}
+.js .hero .wrap > *:nth-child(1){animation-delay:.15s}
+.js .hero .wrap > *:nth-child(2){animation-delay:.3s}
+.js .hero .wrap > *:nth-child(3){animation-delay:.45s}
+.js .hero .wrap > *:nth-child(4){animation-delay:.6s}
+@keyframes heroIn{to{opacity:1;transform:none}}
+
+/* Images fade in once loaded */
+.js img.img-fade{opacity:0;transition:opacity .8s ease}
+.js img.img-fade.is-loaded{opacity:1}
+
+/* Floating WhatsApp: hidden at the very top, pops in after scrolling */
+.js .float{opacity:0;transform:scale(.6);pointer-events:none;transition:opacity .3s ease,transform .3s cubic-bezier(.3,1.4,.5,1),background-color .2s ease}
+.js .float.is-shown{opacity:1;transform:none;pointer-events:auto}
+.js .float.is-shown:hover{transform:scale(1.08)}
+
+@media (prefers-reduced-motion:reduce){
+  .js .reveal,.js .hero .wrap > *,.js img.img-fade{opacity:1;transform:none;animation:none;transition:none}
+  header,.progress{transition:none}
+}
